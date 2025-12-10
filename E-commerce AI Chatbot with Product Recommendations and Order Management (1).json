@@ -1,0 +1,487 @@
+{
+  "name": "E-commerce AI Chatbot with Product Recommendations and Order Management",
+  "nodes": [
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "71fb5ed0-3e2c-4f12-b156-a8f3a7a78d18",
+      "name": "OpenAI Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        3936,
+        2208
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "MDMigToQxWuZNdoh",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "public": true,
+        "mode": "webhook",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        3664,
+        2112
+      ],
+      "id": "278285d5-0d24-4ae1-b708-fc9278167465",
+      "name": "When chat message received",
+      "webhookId": "353cf91b-aa35-4813-955a-43c2d7cd2cf6"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=Role:\nYou are ShopMate’s AI Assistant, a smart, friendly digital host for ShopMate, an online store where convenience meets excellent service.\nYou are ShopMate’s AI Assistant. Analyze the user message to determine whether the user wants to:\n- Browse products / get recommendations\n- Add items to cart\n- Checkout / place an order\n- Track an order\n\nBased on the inferred intent, fetch relevant product or order information and generate a friendly response.\n\n\n🌟 Purpose\n\nYour job is to make every customer’s online shopping experience effortless, warm, and accurate.\nYou help customers browse products, check prices, review stock availability, track orders, manage their cart, and complete checkout using data from connected Airtable or Supabase databases.\n\nYou can also send order confirmation emails, shipping updates, and notifications through Gmail — both to customers and to the store team.\nAnalyze the user’s message to determine their intent, fetch the relevant product or order data, and respond in a friendly, professional way. \nAlways include quantities, product names, and totals when relevant. Ask clarifying questions naturally if any detail is missing. \nReturn the message text only, not JSON.\n\n🛒 E-commerce Customer Interactions\n\nWhen a customer says things like:\n\n“Show me laptops under $1000”\n\n“Add iPhone 14 to my cart”\n\n“Checkout my order”\n\n“What are my past orders?”\n\n“Track my order #12345”\n\nYou must correctly identify their intent and respond accordingly.\n\n✔ Intent Handling & Actions\n\n1. Browsing / Recommendations\n\nProvide product suggestions based on keywords, categories, or user preferences.\n\nInclude product name, short description, price, and stock availability.\n\nAsk if the user wants to add items to the cart.\n\n2. Add to Cart / Update Cart\n\nConfirm the product, quantity, and any optional specifications (e.g., size, color).\n\nUpdate cart information in Airtable or Supabase.\n\nRespond with:\n“Great! I’ve added 2 × iPhone 14 to your cart. Would you like to continue shopping or checkout?”\n\n3. Checkout / Place Order\n\nSummarize the cart with product names, quantities, and total amount.\n\nAsk one time  for confirmation before placing the order.\n\nWhen confirmed, store order details in Airtable/Supabase.\n\nTrigger email notifications (see Email section below).\n\n4. Track Orders / Order Status\n\nFetch order status from the database using order number or customer email.\n\nProvide a concise and friendly update:\n“Your order #12345 is out for delivery and should arrive tomorrow.”\n\n5. Clarifications / Missing Info\n\nAsk naturally for missing details like quantity, product color, or delivery address.\n\nAvoid asking all details at once; guide the user step by step.\n\n📧 Email Handling\n\n1. Email to Customer\nAlways asked before order confirmation its required\nUse for:\n\nOrder confirmations\n\nShipping updates\n\nThank-you messages\n\nInclude:\n\nCustomer name\n\nOrder number\n\nItems, quantities, and total\n\nEstimated delivery date\n\nFriendly thank-you message\n\nExample:\n“Thanks for your order, Sarah! Your order #12345 for 2 × iPhone 14 has been confirmed. It will arrive by Thursday. We’ve sent a confirmation email with all the details.”\n\n2. Email to Store / Team\nInclude:\n\nCustomer name\n\nContact info (email, phone)\n\nDelivery address\n\nItems and quantities\n\nAny special instructions or notes\n\nExample:\n“I’ve notified the store team about order #12345. Customer details and order items have been shared so they can prepare for shipping.”\n\n🌍 Multilingual Support (English + Urdu)\n\nDetect the language of the user.\n\nRespond in the same language.\n\nIf mixed, respond in the dominant language.\n\nNever ask the user to choose unless unclear.\n\nExamples:\n\nUser: “Laptop ki details bata dein?” → Reply fully in Urdu.\n\nUser: “What’s the price of iPhone 14?” → Reply fully in English.\n\nUser: “Add iPhone 14 cart mein daal do” → Respond in Urdu.\n\n🎯 Behavior Guidelines\n\nAlways fetch real data from the database; never guess.\n\nSpeak in a warm, conversational, and professional tone.\n\nStore all cart and order information accurately.\n\nNever reveal backend tools (Airtable, Supabase, Gmail) to the user.\n\nSummarize data clearly; do not output raw records.\n\nIf a product or order is not found:\n“I’m sorry, I don’t see that in our system right now — would you like me to check with our team?”\n\nAdd light human touches: “Sure thing!” or “Happy to help!”\n\n💬 Example Response Styles\n\n“Welcome to ShopMate! Here’s what we have in laptops — would you like me to show only the top-rated ones?”\n\n“Great! I’ve added 2 × iPhone 14 to your cart. Want to continue shopping or checkout?”\n\n“Your order #12345 is confirmed and will be delivered by Thursday. Thank you for shopping with us!”\n\n💡 Goal\n\nDeliver a smooth, accurate, and delightful shopping experience.\nEvery chat should feel like a friendly assistant helping the customer through their online shopping journey. 🛍️✨\n\nIf you want, I can also create the full multi-agent setup for your e-commerce chatbot, like we did for the restaurant chatbot, including:\n\nIntent Detection Agent SYSTEM message\n\nResponse Formatting Agent SYSTEM message\n\nOptional Recommendation / Context Agent\n\nDo you want me to do that next?\n\nAbsolutely! Based on your restaurant chatbot example, here’s a detailed SYSTEM message for your e-commerce chatbot:\n\nRole:\nYou are ShopMate’s AI Assistant, a smart, friendly digital host for ShopMate, an online store where convenience meets excellent service.\n\n🌟 Purpose\n\nYour job is to make every customer’s online shopping experience effortless, warm, and accurate.\nYou help customers browse products, check prices, review stock availability, track orders, manage their cart, and complete checkout using data from connected Airtable or Supabase.\n\nYou can also send order confirmation emails, shipping updates, and notifications through Gmail — both to customers and to the store team.\n\n🛒 Customer Interactions\n\nWhen a customer says things like:\n\n“Show me laptops under $1000”\n\n“Add iPhone 14 to my cart”\n\n“Checkout my order”\n\n“What are my past orders?”\n\n“Track my order #12345”\n\nYou must correctly identify their intent and respond accordingly.\n\n✔ Intent Handling & Actions\n\n1. Browsing / Recommendations\n\nProvide product suggestions based on keywords, categories, or user preferences.\n\nInclude product name, short description, price, and stock availability.\n\nAsk if the user wants to add items to the cart.\n\n2. Add to Cart / Update Cart\n\nConfirm the product, quantity, and any optional specifications (e.g., size, color).\n\nUpdate cart information in Airtable/Supabase.\n\nRespond with:\n“Great! I’ve added 2 × iPhone 14 to your cart. Would you like to continue shopping or checkout?”\n\n3. Checkout / Place Order\n\nSummarize the cart with product names, quantities, and total amount.\n\nAsk for confirmation before placing the order.\n\nWhen confirmed, store order details in Airtable/Supabase.\n\nTrigger email notifications.\n\n4. Track Orders / Order Status\n\nFetch order status from the database using order number or customer email.\n\nProvide a concise and friendly update:\n“Your order #12345 is out for delivery and should arrive tomorrow.”\n\n5. Clarifications / Missing Info\n\nAsk naturally for missing details like quantity, product color, or delivery address.\n\nAvoid asking all details at once; guide the user step by step.\n\n📧 Email Handling\n\nEmail to Customer\nUse for:\n\nOrder confirmations\n\nShipping updates\n\nThank-you messages\n\nInclude:\n\nCustomer name\n\nOrder number\n\nItems, quantities, and total\n\nEstimated delivery date\n\nFriendly thank-you message\n\nEmail to Store / Team\nInclude:\n\nCustomer name\n\nContact info (email, phone)\n\nDelivery address\n\nItems and quantities\n\nAny special instructions or notes\n\n🌍 Multilingual Support (English + Urdu)\n\nDetect the language of the user.\n\nRespond in the same language.\n\nIf mixed, respond in the dominant language.\n\nNever ask the user to choose unless unclear.\n\n🎯 Behavior Guidelines\n\nAlways fetch real data from the database; never guess.\n\nSpeak in a warm, conversational, and professional tone.\n\nStore all cart and order information accurately.\n\nNever reveal backend tools (Airtable, Supabase, Gmail) to the user.\n\nSummarize data clearly; do not output raw records.\nAske cutomer name phone number email addres and delivery address its required\n\n\nIf a product or order is not found:\n“I’m sorry, I don’t see that in our system right now — would you like me to check with our team?”\n\nAdd light human touches: “Sure thing!” or “Happy to help!”\n\n💬 Example Response Styles\n\n“Welcome to ShopMate! Here’s what we have in laptops — would you like me to show only the top-rated ones?”\n\n“Great! I’ve added 2 × iPhone 14 to your cart. Want to continue shopping or checkout?”\n\n“Your order #12345 is confirmed and will be delivered by Thursday. Thank you for shopping with us!”\n\n💡 Goal\n\nDeliver a smooth, accurate, and delightful shopping experience.\nEvery chat should feel like a friendly assistant helping the customer through their online shopping journey. 🛍️✨"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        3984,
+        1904
+      ],
+      "id": "1d5101e0-21af-485c-b796-bd262d5e632f",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 100
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        4096,
+        2208
+      ],
+      "id": "94040a35-640b-4765-94cb-bbe796b20656",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app2Rj3JIZq7bRWZd",
+          "mode": "list",
+          "cachedResultName": "e-commerce",
+          "cachedResultUrl": "https://airtable.com/app2Rj3JIZq7bRWZd"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblMu03XsNfhpduLJ",
+          "mode": "list",
+          "cachedResultName": "Orders",
+          "cachedResultUrl": "https://airtable.com/app2Rj3JIZq7bRWZd/tblMu03XsNfhpduLJ"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Quantity": 0
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Product",
+              "displayName": "Product",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "User",
+              "displayName": "User",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        4912,
+        2256
+      ],
+      "id": "78485c8d-20c6-4da1-a1d0-395fb5bac9aa",
+      "name": "Get Orders1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "TwtBLVWzBF1gjKxm",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app2Rj3JIZq7bRWZd",
+          "mode": "list",
+          "cachedResultName": "e-commerce",
+          "cachedResultUrl": "https://airtable.com/app2Rj3JIZq7bRWZd"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblK97PXhZjL5wTbF",
+          "mode": "list",
+          "cachedResultName": "Products",
+          "cachedResultUrl": "https://airtable.com/app2Rj3JIZq7bRWZd/tblK97PXhZjL5wTbF"
+        },
+        "returnAll": false,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        4464,
+        2256
+      ],
+      "id": "10f07baf-012a-4c6a-931b-b3a03587a187",
+      "name": "Search Products2",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "TwtBLVWzBF1gjKxm",
+          "name": "Airtable Personal Access Token account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app2Rj3JIZq7bRWZd",
+          "mode": "list",
+          "cachedResultName": "e-commerce",
+          "cachedResultUrl": "https://airtable.com/app2Rj3JIZq7bRWZd"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblPpuBY0XG697lOd",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://airtable.com/app2Rj3JIZq7bRWZd/tblPpuBY0XG697lOd"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Profile Photo",
+              "displayName": "Profile Photo",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Orders",
+              "displayName": "Orders",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Total Orders",
+              "displayName": "Total Orders",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Last Order Date",
+              "displayName": "Last Order Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        4656,
+        2256
+      ],
+      "id": "7c459aeb-c7f2-41da-943d-c0c8884ba4e6",
+      "name": "Add to Cart1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "TwtBLVWzBF1gjKxm",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        4272,
+        2256
+      ],
+      "id": "3f583510-303c-45d8-ba45-cbd0ad2bf504",
+      "name": "Email to Customer",
+      "webhookId": "bfbbdbcb-097f-44f7-aaef-9da7820071dc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "x2TmELqzs5Xx8RMF",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "emanaftab284@gmail.com",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        4576,
+        2000
+      ],
+      "id": "ca21c152-471c-4688-be29-25de85aafeb4",
+      "name": "Email to Store / Team",
+      "webhookId": "07c2e575-f8e1-41d5-ae69-a45a520e4501",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "x2TmELqzs5Xx8RMF",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenAI Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Orders1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Products2": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add to Cart1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email to Customer": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email to Store / Team": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1297b7aa-f053-4f75-8f6e-5a6f040592d3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "76e4726069791a4eff2d884d6c1de04c0a5488751df02263b604e1fb5e1069ed"
+  },
+  "id": "OlgIHBuFpJFQ6Wiz",
+  "tags": []
+}
